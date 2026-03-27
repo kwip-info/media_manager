@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Calendar — kwip.tech{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-4xl">
+
+  <!-- Header -->
+  <div class="mb-6">
+    <h1 class="text-lg font-semibold text-slate-900">Content Calendar</h1>
+    <p class="mt-1 text-sm text-slate-500">Upcoming deadlines and scheduled content</p>
+  </div>
+
+  {% if items %}
+  <div class="space-y-3">
+    {% for item in items %}
+    <a href="{% url 'content_detail' item.id %}"
+       class="block rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-brand-200 hover:shadow transition-all duration-150">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-4 min-w-0">
+          <!-- Due date -->
+          <div class="flex flex-col items-center justify-center rounded-lg bg-slate-50 px-3 py-2 text-center shrink-0 w-16">
+            {% with due=item.data.due_date %}
+            <span class="text-xs font-medium text-slate-400 uppercase">{{ due|slice:":7"|slice:"5:" }}</span>
+            <span class="text-lg font-bold text-slate-900">{{ due|slice:"8:" }}</span>
+            {% endwith %}
+          </div>
+
+          <div class="min-w-0">
+            <h3 class="text-sm font-semibold text-slate-900 truncate">{{ item.title }}</h3>
+            <div class="mt-1 flex items-center gap-2">
+              <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium
+                           {% if item.stage_name == 'Published' %}bg-emerald-50 text-emerald-700
+                           {% elif item.stage_name == 'Scheduled' %}bg-blue-50 text-blue-700
+                           {% elif item.stage_name == 'Approved' %}bg-purple-50 text-purple-700
+                           {% elif item.stage_name == 'In Review' %}bg-amber-50 text-amber-700
+                           {% else %}bg-slate-100 text-slate-600{% endif %}">
+                {{ item.stage_name }}
+              </span>
+              {% if item.data.content_type %}
+              <span class="text-xs text-slate-400">{{ item.data.content_type }}</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <!-- Overdue indicator -->
+        {% with due=item.data.due_date %}
+        {% load media_tags %}
+        <div class="shrink-0">
+          <svg class="h-4 w-4 text-slate-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+          </svg>
+        </div>
+        {% endwith %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  {% else %}
+  <div class="rounded-xl border border-slate-200 bg-white p-12 text-center shadow-sm">
+    <svg class="mx-auto h-12 w-12 text-slate-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+    </svg>
+    <h3 class="mt-4 text-sm font-semibold text-slate-900">No scheduled content</h3>
+    <p class="mt-2 text-sm text-slate-500">Add due dates to your content items and they'll appear here.</p>
+    <a href="/content/create/"
+       class="mt-4 inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 transition">
+      Create Content
+    </a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

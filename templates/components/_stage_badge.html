@@ -1,0 +1,37 @@
+{% comment %}
+Pipeline stage badge with color coding.
+Usage: {% include "components/_stage_badge.html" with stage="draft" %}
+
+Colors: draft=slate, in_review=yellow, approved=blue, scheduled=purple, published=green
+{% endcomment %}
+
+{% if stage == "draft" or stage == "Draft" %}
+<span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-inset ring-slate-200">
+  Draft
+</span>
+
+{% elif stage == "in_review" or stage == "In Review" %}
+<span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700 ring-1 ring-inset ring-amber-200">
+  In Review
+</span>
+
+{% elif stage == "approved" or stage == "Approved" %}
+<span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700 ring-1 ring-inset ring-blue-200">
+  Approved
+</span>
+
+{% elif stage == "scheduled" or stage == "Scheduled" %}
+<span class="inline-flex items-center rounded-md bg-purple-50 px-2 py-0.5 text-[11px] font-medium text-purple-700 ring-1 ring-inset ring-purple-200">
+  Scheduled
+</span>
+
+{% elif stage == "published" or stage == "Published" %}
+<span class="inline-flex items-center rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 ring-1 ring-inset ring-emerald-200">
+  Published
+</span>
+
+{% else %}
+<span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-inset ring-slate-200">
+  {{ stage|default:"Unknown"|title }}
+</span>
+{% endif %}

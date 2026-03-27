@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load media_tags %}
+
+{% block title %}Audit Trail — kwip.tech{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="mb-6 flex items-center justify-between">
+  <div class="flex items-center gap-3">
+    <h1 class="text-lg font-semibold text-slate-900">Audit Trail</h1>
+    <span class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+      {{ entries|length }}
+    </span>
+  </div>
+</div>
+
+<!-- Filter Bar -->
+<div class="mb-6 flex items-center gap-2">
+  <a href="/audit/"
+     class="inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-150 {% if not active_action %}bg-brand-600 text-white{% else %}bg-white text-slate-600 border border-slate-200 hover:bg-slate-50{% endif %}">
+    All
+  </a>
+  {% for at in action_types %}
+  <a href="/audit/?action={{ at.action }}"
+     class="inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-150 {% if active_action == at.action %}bg-brand-600 text-white{% else %}bg-white text-slate-600 border border-slate-200 hover:bg-slate-50{% endif %}">
+    {{ at.action }}
+  </a>
+  {% endfor %}
+</div>
+
+<!-- Audit Table -->
+{% if entries %}
+<div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+  <table class="min-w-full divide-y divide-slate-200">
+    <thead class="bg-slate-50">
+      <tr>
+        <th scope="col" class="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500">Seq</th>
+        <th scope="col" class="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500">Action</th>
+        <th scope="col" class="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500">Target Type</th>
+        <th scope="col" class="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500">Target ID</th>
+        <th scope="col" class="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500">Actor ID</th>
+        <th scope="col" class="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500">Timestamp</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      {% for entry in entries %}
+      <tr class="hover:bg-slate-50 transition-colors duration-100">
+        <td class="whitespace-nowrap px-4 py-3 text-xs text-slate-500 font-mono">
+          {{ entry.sequence|default:"—" }}
+        </td>
+        <td class="whitespace-nowrap px-4 py-3">
+          {% if entry.action == "CREATE" %}
+          <span class="inline-flex items-center rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 ring-1 ring-inset ring-emerald-200">CREATE</span>
+          {% elif entry.action == "UPDATE" %}
+          <span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700 ring-1 ring-inset ring-blue-200">UPDATE</span>
+          {% elif entry.action == "DELETE" %}
+          <span class="inline-flex items-center rounded-md bg-red-50 px-2 py-0.5 text-[11px] font-medium text-red-700 ring-1 ring-inset ring-red-200">DELETE</span>
+          {% elif entry.action == "SHARE" %}
+          <span class="inline-flex items-center rounded-md bg-purple-50 px-2 py-0.5 text-[11px] font-medium text-purple-700 ring-1 ring-inset ring-purple-200">SHARE</span>
+          {% else %}
+          <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-inset ring-slate-200">{{ entry.action }}</span>
+          {% endif %}
+        </td>
+        <td class="whitespace-nowrap px-4 py-3 text-xs text-slate-600">
+          {{ entry.target_type|default:"—" }}
+        </td>
+        <td class="whitespace-nowrap px-4 py-3 text-xs text-slate-500 font-mono">
+          {{ entry.target_id|truncatechars:12 }}
+        </td>
+        <td class="whitespace-nowrap px-4 py-3 text-xs text-slate-500 font-mono">
+          {{ entry.actor_id|truncatechars:12 }}
+        </td>
+        <td class="whitespace-nowrap px-4 py-3 text-xs text-slate-400">
+          {{ entry.timestamp }}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  {% include "components/_empty_state.html" with title="No audit entries" message="Activity will appear here as you create and manage content." icon="document" %}
+{% endif %}
+{% endblock %}

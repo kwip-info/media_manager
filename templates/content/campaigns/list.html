@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Campaigns — kwip.tech{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex items-center justify-between">
+  <div>
+    <h1 class="text-lg font-semibold text-slate-900">Campaigns</h1>
+    <p class="mt-1 text-sm text-slate-500">Group content into organized campaigns with goals and deadlines.</p>
+  </div>
+  <a href="/campaigns/create/"
+     class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors duration-150 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2">
+    <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+    </svg>
+    New Campaign
+  </a>
+</div>
+
+{% if campaigns %}
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {% for camp in campaigns %}
+  <a href="/campaigns/{{ camp.id }}/" class="group block">
+    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md">
+      <div class="mb-3 flex items-center justify-between">
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
+          {% if camp.data.status == 'active' %}bg-green-50 text-green-700 ring-1 ring-inset ring-green-200
+          {% elif camp.data.status == 'completed' %}bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-200
+          {% elif camp.data.status == 'paused' %}bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200
+          {% else %}bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-200{% endif %}">
+          {{ camp.data.status|default:"active"|title }}
+        </span>
+        <span class="text-xs text-slate-400">{{ camp.content_count }} item{{ camp.content_count|pluralize }}</span>
+      </div>
+
+      <h3 class="text-sm font-semibold text-slate-900 group-hover:text-brand-700 transition-colors">
+        {{ camp.data.name|default:"Untitled Campaign" }}
+      </h3>
+
+      {% if camp.data.goal %}
+      <p class="mt-1 text-xs text-slate-500 line-clamp-2">{{ camp.data.goal }}</p>
+      {% endif %}
+
+      {% if camp.data.deadline %}
+      <div class="mt-3 flex items-center gap-1.5 text-xs text-slate-400">
+        <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+        </svg>
+        Deadline: {{ camp.data.deadline }}
+      </div>
+      {% endif %}
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+  {% include "components/_empty_state.html" with title="No campaigns yet" message="Create your first campaign to organize content around goals." action_url="/campaigns/create/" action_label="New Campaign" icon="document" %}
+{% endif %}
+{% endblock %}

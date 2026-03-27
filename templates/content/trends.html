@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Trends — kwip.tech{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-3xl">
+
+  <!-- Header -->
+  <div class="mb-8">
+    <h1 class="text-lg font-semibold text-slate-900">Trending Topics</h1>
+    <p class="mt-1 text-sm text-slate-500">Discover what's trending across your connected social platforms</p>
+  </div>
+
+  <!-- Empty state -->
+  <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div class="p-10 text-center">
+      <svg class="mx-auto h-12 w-12 text-slate-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />
+      </svg>
+      <h3 class="mt-4 text-sm font-semibold text-slate-900">Trends not yet available</h3>
+      <p class="mt-2 max-w-sm mx-auto text-sm text-slate-500">
+        Trend data requires active API connections to each platform. Connect your accounts below, and trends will appear here once the platform APIs are integrated.
+      </p>
+    </div>
+
+    <!-- Platform connection status -->
+    <div class="border-t border-slate-200 divide-y divide-slate-100">
+      {% for plat in platforms %}
+      <div class="flex items-center justify-between px-6 py-4">
+        <div class="flex items-center gap-3">
+          {% include "integrations/_platform_icon.html" with platform=plat.key size="md" %}
+          <span class="text-sm font-medium text-slate-900">{{ plat.name }}</span>
+        </div>
+
+        {% if plat.connected %}
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-500">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+          Connected — awaiting API integration
+        </span>
+        {% else %}
+        <a href="{% url 'connect_platform' plat.key %}"
+           class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm hover:bg-slate-50 transition-colors duration-150">
+          <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+          </svg>
+          Connect
+        </a>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

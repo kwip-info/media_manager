@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Platform Admin — kwip.tech{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-5xl">
+
+  <!-- Header -->
+  <div class="mb-6">
+    <h1 class="text-lg font-semibold text-slate-900">Platform Dashboard</h1>
+    <p class="mt-1 text-sm text-slate-500">System-wide metrics and administration</p>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 mb-8">
+    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Total Users</p>
+      <p class="mt-2 text-3xl font-bold text-slate-900">{{ stats.user_count }}</p>
+      <p class="mt-1 text-xs text-slate-400">{{ stats.active_user_count }} active</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Teams</p>
+      <p class="mt-2 text-3xl font-bold text-slate-900">{{ stats.team_count }}</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Content Items</p>
+      <p class="mt-2 text-3xl font-bold text-slate-900">{{ stats.content_count }}</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Connections</p>
+      <p class="mt-2 text-3xl font-bold text-slate-900">{{ stats.connection_count }}</p>
+    </div>
+  </div>
+
+  <!-- Connections by Platform -->
+  {% if stats.connections_by_platform %}
+  <div class="mb-8 rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div class="border-b border-slate-200 px-6 py-4">
+      <h2 class="text-sm font-semibold text-slate-900">Connections by Platform</h2>
+    </div>
+    <div class="p-6">
+      <div class="space-y-3">
+        {% for platform, count in stats.connections_by_platform.items %}
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            {% include "integrations/_platform_icon.html" with platform=platform size="sm" %}
+            <span class="text-sm font-medium text-slate-700 capitalize">{{ platform }}</span>
+          </div>
+          <span class="text-sm font-semibold text-slate-900">{{ count }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Subscriptions -->
+  {% if stats.subscription_stats %}
+  <div class="mb-8 rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div class="border-b border-slate-200 px-6 py-4">
+      <h2 class="text-sm font-semibold text-slate-900">Active Subscriptions</h2>
+    </div>
+    <div class="p-6">
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {% for tier, count in stats.subscription_stats.items %}
+        <div class="rounded-lg bg-slate-50 p-4 text-center">
+          <p class="text-xs font-medium text-slate-500 uppercase">{{ tier }}</p>
+          <p class="mt-1 text-2xl font-bold text-slate-900">{{ count }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Recent Audit Log -->
+  <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div class="border-b border-slate-200 px-6 py-4">
+      <h2 class="text-sm font-semibold text-slate-900">Recent Activity</h2>
+    </div>
+    <div class="divide-y divide-slate-100">
+      {% for entry in recent_audit %}
+      <div class="px-6 py-3 flex items-center justify-between">
+        <div>
+          <span class="text-sm text-slate-700">{{ entry.action }}</span>
+          <span class="text-xs text-slate-400 ml-2">{{ entry.target_type }}{% if entry.target_id %}: {{ entry.target_id|truncatechars:12 }}{% endif %}</span>
+        </div>
+        <span class="text-xs text-slate-400">{{ entry.timestamp|truncatechars:19 }}</span>
+      </div>
+      {% empty %}
+      <div class="px-6 py-8 text-center text-sm text-slate-400">No recent activity</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

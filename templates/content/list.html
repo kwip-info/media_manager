@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% load media_tags %}
+
+{% block title %}All Content — kwip.tech{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="mb-6 flex items-center justify-between">
+  <div class="flex items-center gap-3">
+    <h1 class="text-lg font-semibold text-slate-900">All Content</h1>
+    <span class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+      {{ total_count }}
+    </span>
+  </div>
+  <a href="/content/create/"
+     class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors duration-150 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2">
+    <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+    </svg>
+    Create New
+  </a>
+</div>
+
+<!-- Filter Bar -->
+<div class="mb-6 flex items-center gap-2">
+  <a href="/content/"
+     class="inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-150 {% if not active_type %}bg-brand-600 text-white{% else %}bg-white text-slate-600 border border-slate-200 hover:bg-slate-50{% endif %}">
+    All
+  </a>
+  <a href="/content/?type=youtube_video"
+     class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-150 {% if active_type == 'youtube_video' %}bg-red-600 text-white{% else %}bg-white text-slate-600 border border-slate-200 hover:bg-slate-50{% endif %}">
+    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+    </svg>
+    YouTube Videos
+  </a>
+  <a href="/content/?type=linkedin_post"
+     class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-150 {% if active_type == 'linkedin_post' %}bg-blue-600 text-white{% else %}bg-white text-slate-600 border border-slate-200 hover:bg-slate-50{% endif %}">
+    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+    </svg>
+    LinkedIn Posts
+  </a>
+  <a href="/content/?type=generic_content"
+     class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-150 {% if active_type == 'generic_content' %}bg-slate-700 text-white{% else %}bg-white text-slate-600 border border-slate-200 hover:bg-slate-50{% endif %}">
+    <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+    </svg>
+    Generic
+  </a>
+</div>
+
+<!-- Tag Filter -->
+{% if all_tags %}
+<div class="mb-4 flex flex-wrap items-center gap-2">
+  <span class="text-xs font-medium text-slate-400">Tags:</span>
+  {% for tag in all_tags %}
+  <a href="/content/?{% if type_filter %}type={{ type_filter }}&{% endif %}tag={{ tag }}"
+     class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors duration-150 {% if tag_filter == tag %}bg-brand-600 text-white{% else %}bg-slate-100 text-slate-600 hover:bg-slate-200{% endif %}">
+    {{ tag }}
+  </a>
+  {% endfor %}
+  {% if tag_filter %}
+  <a href="/content/?{% if type_filter %}type={{ type_filter }}{% endif %}"
+     class="inline-flex items-center gap-1 rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-medium text-red-600 hover:bg-red-100">
+    Clear
+    <svg class="h-3 w-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+    </svg>
+  </a>
+  {% endif %}
+</div>
+{% endif %}
+
+<!-- Archived Toggle -->
+<div class="mb-4 flex items-center justify-end">
+  {% if show_archived %}
+  <a href="/content/{% if active_type %}?type={{ active_type }}{% endif %}{% if tag_filter %}{% if active_type %}&{% else %}?{% endif %}tag={{ tag_filter }}{% endif %}"
+     class="inline-flex items-center gap-1.5 rounded-lg bg-red-50 border border-red-200 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-100 transition-colors">
+    <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5m8.25 3v6.75m0 0-3-3m3 3 3-3M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
+    </svg>
+    Hide Archived
+  </a>
+  {% else %}
+  <a href="/content/?archived=1{% if active_type %}&type={{ active_type }}{% endif %}{% if tag_filter %}&tag={{ tag_filter }}{% endif %}"
+     class="inline-flex items-center gap-1.5 rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-50 transition-colors">
+    <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5m8.25 3v6.75m0 0-3-3m3 3 3-3M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
+    </svg>
+    Show Archived
+  </a>
+  {% endif %}
+</div>
+
+<!-- Content Grid -->
+{% if content_items %}
+<div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  {% for item in content_items %}
+  <a href="/content/{{ item.id }}/" class="group block">
+    <div class="relative overflow-hidden rounded-xl border {% if item.is_tombstoned %}border-red-200 opacity-60{% else %}border-slate-200{% endif %} bg-white shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md">
+      <!-- Type Accent Bar -->
+      <div class="h-1 {% if item.is_tombstoned %}bg-red-300{% elif item.object_type == 'youtube_video' %}bg-red-500{% elif item.object_type == 'linkedin_post' %}bg-blue-500{% else %}bg-slate-400{% endif %}"></div>
+
+      <div class="p-4">
+        <!-- Badges Row -->
+        <div class="mb-2 flex items-center gap-2">
+          {% if item.object_type == "youtube_video" %}
+          <span class="inline-flex items-center gap-1 rounded-md bg-red-50 px-2 py-0.5 text-[11px] font-medium text-red-700 ring-1 ring-inset ring-red-200">
+            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            YouTube
+          </span>
+          {% elif item.object_type == "linkedin_post" %}
+          <span class="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700 ring-1 ring-inset ring-blue-200">
+            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            LinkedIn
+          </span>
+          {% else %}
+          <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-inset ring-slate-200">
+            <svg class="h-3 w-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+            </svg>
+            Generic
+          </span>
+          {% endif %}
+
+          {% if item.is_tombstoned %}
+          <span class="inline-flex items-center gap-1 rounded-md bg-red-50 px-2 py-0.5 text-[11px] font-medium text-red-700 ring-1 ring-inset ring-red-200">
+            <svg class="h-3 w-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
+            </svg>
+            Archived
+          </span>
+          {% elif item.current_stage %}
+            {% include "components/_stage_badge.html" with stage=item.current_stage %}
+          {% endif %}
+        </div>
+
+        <!-- Title -->
+        <h3 class="text-sm font-semibold text-slate-900 line-clamp-2 group-hover:text-brand-700 transition-colors duration-150">
+          {{ item.title|default:"Untitled" }}
+        </h3>
+
+        <!-- Description -->
+        {% if item.description %}
+        <p class="mt-1 text-xs text-slate-500 line-clamp-2">{{ item.description }}</p>
+        {% endif %}
+
+        <!-- Tags -->
+        {% if item.tags %}
+        <div class="mt-2 flex flex-wrap gap-1">
+          {% for tag in item.tags|slice:":4" %}
+          <span class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-500">{{ tag }}</span>
+          {% endfor %}
+          {% if item.tags|length > 4 %}
+          <span class="text-[10px] text-slate-400">+{{ item.tags|length|add:"-4" }}</span>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- Meta -->
+        <div class="mt-3 flex items-center justify-between text-xs text-slate-400">
+          <div class="flex items-center gap-1.5">
+            {% if item.data.due_date %}
+            <span class="inline-flex items-center gap-1 text-[10px] font-medium {% if item.is_overdue %}text-red-600{% else %}text-slate-500{% endif %}">
+              <svg class="h-3 w-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+              </svg>
+              {{ item.data.due_date }}
+            </span>
+            {% endif %}
+          </div>
+          <time>{{ item.created_at|date:"M j, Y" }}</time>
+        </div>
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+  {% include "components/_empty_state.html" with title="No content yet" message="Create your first piece of content to get started." action_url="/content/create/" action_label="Create Content" icon="document" %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,3 @@
+- user authentication handled cleanly
+    - including invite to platform system
+- limits on file storage for organizations or whatever the heck we're calling groups

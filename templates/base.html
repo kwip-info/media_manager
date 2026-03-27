@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}kwip.tech{% endblock %}</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+              950: '#1e1b4b',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body class="h-full bg-slate-50 font-sans text-slate-900 antialiased">
+  <div class="flex h-full min-h-screen">
+
+    <!-- Sidebar -->
+    {% include "components/_sidebar.html" %}
+
+    <!-- Main Content Area -->
+    <div class="flex flex-1 flex-col ml-64 min-h-screen">
+
+      <!-- Header -->
+      {% include "components/_header.html" %}
+
+      <!-- Page Content -->
+      <main class="flex-1 px-8 py-6">
+        {% block content %}{% endblock %}
+      </main>
+
+      <!-- Footer -->
+      <footer class="border-t border-slate-200 bg-white px-8 py-4">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span>kwip.tech</span>
+          <span>Built with care.</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast Messages -->
+  {% include "components/_toast.html" %}
+
+  <!-- App JS -->
+  <script src="{% static 'js/app.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

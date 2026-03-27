@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load media_tags %}
+
+{% block title %}Pending Review — kwip.tech{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="mb-6 flex items-center justify-between">
+  <div>
+    <h1 class="text-lg font-semibold text-slate-900">Pending Review</h1>
+    <p class="mt-1 text-sm text-slate-500">Content items awaiting your review and approval.</p>
+  </div>
+</div>
+
+{% if items %}
+<div class="rounded-xl border border-slate-200 bg-white shadow-sm">
+  <table class="w-full">
+    <thead>
+      <tr class="border-b border-slate-200">
+        <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">Title</th>
+        <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">Type</th>
+        <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">Submitted By</th>
+        <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">Submitted</th>
+        <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-slate-400">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      {% for item in items %}
+      <tr class="hover:bg-slate-50 transition-colors duration-100">
+        <td class="px-6 py-4">
+          <a href="/content/{{ item.id }}/" class="text-sm font-medium text-brand-600 hover:text-brand-700">
+            {{ item.title|truncatechars:60|default:"Untitled" }}
+          </a>
+        </td>
+        <td class="px-6 py-4">
+          {% if item.object_type == "youtube_video" %}
+          <span class="inline-flex items-center rounded-md bg-red-50 px-2 py-0.5 text-[11px] font-medium text-red-700 ring-1 ring-inset ring-red-200">YouTube</span>
+          {% elif item.object_type == "linkedin_post" %}
+          <span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700 ring-1 ring-inset ring-blue-200">LinkedIn</span>
+          {% else %}
+          <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-inset ring-slate-200">Generic</span>
+          {% endif %}
+        </td>
+        <td class="px-6 py-4 text-sm text-slate-700">{{ item.submitted_by }}</td>
+        <td class="px-6 py-4 text-sm text-slate-500">{{ item.submitted_at|date:"M j, Y H:i" }}</td>
+        <td class="px-6 py-4 text-right">
+          <div class="flex items-center justify-end gap-2">
+            <!-- Approve -->
+            <form method="post" class="inline">
+              {% csrf_token %}
+              <input type="hidden" name="object_id" value="{{ item.id }}">
+              <input type="hidden" name="action" value="approve">
+              <button type="submit"
+                      class="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-colors duration-150 hover:bg-emerald-700">
+                <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                </svg>
+                Approve
+              </button>
+            </form>
+
+            <!-- Request Changes -->
+            <form method="post" class="inline"
+                  onsubmit="var r = prompt('Reason for requesting changes:'); if (!r) return false; this.querySelector('[name=reason]').value = r;">
+              {% csrf_token %}
+              <input type="hidden" name="object_id" value="{{ item.id }}">
+              <input type="hidden" name="action" value="reject">
+              <input type="hidden" name="reason" value="">
+              <button type="submit"
+                      class="inline-flex items-center gap-1 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition-colors duration-150 hover:bg-amber-600">
+                <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182" />
+                </svg>
+                Request Changes
+              </button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% else %}
+<!-- Empty State -->
+<div class="rounded-xl border border-slate-200 bg-white px-6 py-16 text-center shadow-sm">
+  <svg class="mx-auto h-12 w-12 text-slate-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+  </svg>
+  <h3 class="mt-3 text-sm font-semibold text-slate-900">Nothing to review</h3>
+  <p class="mt-1 text-sm text-slate-500">There are no content items currently waiting for review.</p>
+</div>
+{% endif %}
+{% endblock %}

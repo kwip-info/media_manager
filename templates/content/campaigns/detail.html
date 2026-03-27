@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% load media_tags %}
+
+{% block title %}{{ data.name|default:"Campaign" }} — kwip.tech{% endblock %}
+
+{% block content %}
+<!-- Campaign Header -->
+<div class="mb-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+  <div class="flex items-start justify-between">
+    <div>
+      <div class="flex items-center gap-3 mb-2">
+        <a href="/campaigns/" class="text-slate-400 hover:text-slate-600 transition-colors">
+          <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+          </svg>
+        </a>
+        <h1 class="text-lg font-semibold text-slate-900">{{ data.name|default:"Untitled Campaign" }}</h1>
+        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
+          {% if data.status == 'active' %}bg-green-50 text-green-700 ring-1 ring-inset ring-green-200
+          {% elif data.status == 'completed' %}bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-200
+          {% elif data.status == 'paused' %}bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200
+          {% else %}bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-200{% endif %}">
+          {{ data.status|default:"active"|title }}
+        </span>
+      </div>
+
+      {% if data.goal %}
+      <p class="text-sm text-slate-600 mb-3">{{ data.goal }}</p>
+      {% endif %}
+
+      <div class="flex items-center gap-4 text-xs text-slate-400">
+        {% if data.deadline %}
+        <span class="flex items-center gap-1">
+          <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+          </svg>
+          Deadline: {{ data.deadline }}
+        </span>
+        {% endif %}
+        <span>{{ content_count }} content item{{ content_count|pluralize }}</span>
+        <span>Created {{ campaign.created_at|date:"M j, Y" }}</span>
+      </div>
+    </div>
+
+    {% if is_owner %}
+    <button type="button" onclick="document.getElementById('delete-campaign-modal').classList.remove('hidden')"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-sm font-medium text-red-700 transition-colors duration-150 hover:bg-red-100">
+      <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+      </svg>
+      Delete
+    </button>
+    {% endif %}
+  </div>
+</div>
+
+{% if is_owner %}
+<!-- Edit Campaign -->
+<div class="mb-6 rounded-xl border border-slate-200 bg-white shadow-sm">
+  <div class="border-b border-slate-200 px-5 py-4">
+    <h2 class="text-sm font-semibold text-slate-900">Edit Campaign</h2>
+  </div>
+  <div class="p-5">
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="update">
+      <div class="space-y-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="edit_name" class="block text-sm font-medium text-slate-700 mb-1">Name</label>
+            <input type="text" name="name" id="edit_name" value="{{ data.name|default:'' }}"
+                   class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+          </div>
+          <div>
+            <label for="edit_status" class="block text-sm font-medium text-slate-700 mb-1">Status</label>
+            <select name="status" id="edit_status"
+                    class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+              <option value="active" {% if data.status == 'active' %}selected{% endif %}>Active</option>
+              <option value="paused" {% if data.status == 'paused' %}selected{% endif %}>Paused</option>
+              <option value="completed" {% if data.status == 'completed' %}selected{% endif %}>Completed</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="edit_goal" class="block text-sm font-medium text-slate-700 mb-1">Goal</label>
+          <textarea name="goal" id="edit_goal" rows="2"
+                    class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">{{ data.goal|default:'' }}</textarea>
+        </div>
+        <div>
+          <label for="edit_deadline" class="block text-sm font-medium text-slate-700 mb-1">Deadline</label>
+          <input type="date" name="deadline" id="edit_deadline" value="{{ data.deadline|default:'' }}"
+                 class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+        </div>
+        <div class="flex justify-end">
+          <button type="submit"
+                  class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors duration-150 hover:bg-brand-700">
+            Save Changes
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<!-- Linked Content -->
+<div class="rounded-xl border border-slate-200 bg-white shadow-sm">
+  <div class="border-b border-slate-200 px-5 py-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-semibold text-slate-900">Content ({{ content_count }})</h2>
+      <a href="/content/create/"
+         class="text-xs font-medium text-brand-600 hover:text-brand-700">Add content</a>
+    </div>
+  </div>
+  {% if linked_content %}
+  <ul class="divide-y divide-slate-100">
+    {% for item in linked_content %}
+    <li>
+      <a href="/content/{{ item.id }}/" class="flex items-center justify-between px-5 py-3 hover:bg-slate-50 transition-colors">
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-medium text-slate-700">{{ item.title }}</p>
+          <p class="text-xs text-slate-400">{{ item.object_type|title }}</p>
+        </div>
+        <div class="ml-4 flex items-center gap-2">
+          {% if item.stage_name %}
+            {% include "components/_stage_badge.html" with stage=item.stage_name %}
+          {% endif %}
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="px-5 py-10 text-center">
+    <p class="text-sm text-slate-500">No content linked to this campaign yet.</p>
+    <p class="mt-1 text-xs text-slate-400">When creating or editing content, select this campaign to link it.</p>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Delete Confirmation Modal -->
+{% if is_owner %}
+<div id="delete-campaign-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center">
+  <div class="absolute inset-0 bg-slate-900/50" onclick="document.getElementById('delete-campaign-modal').classList.add('hidden')"></div>
+  <div class="relative w-full max-w-sm rounded-xl bg-white p-6 shadow-xl">
+    <h3 class="text-base font-semibold text-slate-900">Delete this campaign?</h3>
+    <p class="mt-2 text-sm text-slate-500">This will archive the campaign. Linked content items will remain but will no longer be associated with this campaign.</p>
+    <div class="mt-5 flex justify-end gap-3">
+      <button type="button" onclick="document.getElementById('delete-campaign-modal').classList.add('hidden')"
+              class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 transition-colors">
+        Cancel
+      </button>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="delete">
+        <button type="submit"
+                class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-red-700 transition-colors">
+          Delete
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

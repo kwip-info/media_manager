@@ -1,0 +1,66 @@
+{% comment %}
+Generic modal container.
+Usage:
+  {% include "components/_modal.html" with modal_id="confirm-delete" modal_title="Delete Item" %}
+
+Open via JS: document.getElementById('modal-confirm-delete').classList.remove('hidden')
+Close via JS: document.getElementById('modal-confirm-delete').classList.add('hidden')
+
+Or use data attributes:
+  <button data-modal-open="confirm-delete">Open</button>
+  <button data-modal-close="confirm-delete">Cancel</button>
+
+The modal_body block is not available with include, so pass body_template or use inline.
+{% endcomment %}
+
+<div id="modal-{{ modal_id|default:'default' }}"
+     class="modal-overlay hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="modal-title-{{ modal_id|default:'default' }}">
+
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity"
+       data-modal-close="{{ modal_id|default:'default' }}"></div>
+
+  <!-- Panel -->
+  <div class="relative w-full max-w-lg transform overflow-hidden rounded-2xl bg-white shadow-2xl transition-all">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+      <h2 id="modal-title-{{ modal_id|default:'default' }}" class="text-base font-semibold text-slate-900">
+        {{ modal_title|default:"" }}
+      </h2>
+      <button type="button"
+              data-modal-close="{{ modal_id|default:'default' }}"
+              class="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-500">
+        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body px-6 py-5">
+      {% if modal_message %}
+      <p class="text-sm text-slate-600">{{ modal_message }}</p>
+      {% endif %}
+    </div>
+
+    <!-- Footer -->
+    <div class="flex items-center justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4">
+      <button type="button"
+              data-modal-close="{{ modal_id|default:'default' }}"
+              class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2">
+        {{ modal_cancel_label|default:"Cancel" }}
+      </button>
+      {% if modal_confirm_label %}
+      <button type="button"
+              class="modal-confirm rounded-lg px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2
+                     {% if modal_danger %}bg-red-600 hover:bg-red-700 focus:ring-red-500{% else %}bg-brand-600 hover:bg-brand-700 focus:ring-brand-500{% endif %}">
+        {{ modal_confirm_label }}
+      </button>
+      {% endif %}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - kwip.tech{% endblock %}
+
+{% block content %}
+<!-- Welcome Header -->
+<div class="mb-8">
+  <h1 class="text-2xl font-semibold text-slate-900">Welcome back</h1>
+  <p class="mt-1 text-sm text-slate-500">Here's what's happening in <span class="font-medium text-slate-700">{{ team_name }}</span></p>
+</div>
+
+<!-- Stats Grid -->
+<div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <!-- Total Content -->
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div class="flex items-center gap-3">
+      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50">
+        <svg class="h-5 w-5 text-brand-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25a2.25 2.25 0 0 1-2.25-2.25v-2.25Z" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-2xl font-semibold text-slate-900">{{ owned_count|add:shared_count }}</p>
+        <p class="text-xs font-medium text-slate-500">Total Content</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Content -->
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div class="flex items-center gap-3">
+      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50">
+        <svg class="h-5 w-5 text-emerald-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m3.75 9v6m3-3H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-2xl font-semibold text-slate-900">{{ owned_count }}</p>
+        <p class="text-xs font-medium text-slate-500">My Content</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared -->
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div class="flex items-center gap-3">
+      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50">
+        <svg class="h-5 w-5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-2xl font-semibold text-slate-900">{{ shared_count }}</p>
+        <p class="text-xs font-medium text-slate-500">Shared</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team Members -->
+  <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div class="flex items-center gap-3">
+      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-50">
+        <svg class="h-5 w-5 text-violet-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-2xl font-semibold text-slate-900">{{ member_count }}</p>
+        <p class="text-xs font-medium text-slate-500">Team Members</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Two-column layout: Pipeline + Quick Actions -->
+<div class="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+  <!-- Pipeline Overview (2/3 width) -->
+  <div class="lg:col-span-2 rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div class="border-b border-slate-200 px-5 py-4">
+      <h2 class="text-sm font-semibold text-slate-900">Pipeline Overview</h2>
+    </div>
+    <div class="p-5">
+      {% if stage_counts %}
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {% for stage, count in stage_counts.items %}
+        <div class="rounded-lg border border-slate-100 bg-slate-50 px-4 py-3">
+          <p class="text-lg font-semibold text-slate-900">{{ count }}</p>
+          <p class="text-xs font-medium capitalize text-slate-500">{{ stage }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="flex flex-col items-center justify-center py-8 text-center">
+        <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100">
+          <svg class="h-5 w-5 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+          </svg>
+        </div>
+        <p class="text-sm font-medium text-slate-600">No content in pipeline yet</p>
+        <p class="mt-1 text-xs text-slate-400">Content will appear here as it moves through stages</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Quick Actions (1/3 width) -->
+  <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div class="border-b border-slate-200 px-5 py-4">
+      <h2 class="text-sm font-semibold text-slate-900">Quick Actions</h2>
+    </div>
+    <div class="space-y-3 p-5">
+      <a href="/content/create/"
+         class="flex w-full items-center gap-3 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors duration-150 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2">
+        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+        Create Content
+      </a>
+      <a href="/team/members/"
+         class="flex w-full items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition-colors duration-150 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2">
+        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z" />
+        </svg>
+        Invite Member
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Upcoming Deadlines -->
+{% if upcoming_deadlines %}
+<div class="mb-8 rounded-xl border border-slate-200 bg-white shadow-sm">
+  <div class="border-b border-slate-200 px-5 py-4">
+    <h2 class="text-sm font-semibold text-slate-900">Upcoming Deadlines</h2>
+  </div>
+  <ul class="divide-y divide-slate-100">
+    {% for item in upcoming_deadlines %}
+    <li class="px-5 py-3">
+      <a href="/content/{{ item.id }}/" class="flex items-center justify-between group">
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm font-medium text-slate-700 group-hover:text-brand-700">{{ item.title }}</p>
+          <p class="text-xs text-slate-400">{{ item.object_type|title }}</p>
+        </div>
+        <span class="shrink-0 ml-4 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium {% if item.is_overdue %}bg-red-50 text-red-700{% else %}bg-amber-50 text-amber-700{% endif %}">
+          <svg class="h-3 w-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+          </svg>
+          {{ item.due_date }}
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<!-- Recent Activity -->
+<div class="rounded-xl border border-slate-200 bg-white shadow-sm">
+  <div class="border-b border-slate-200 px-5 py-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-semibold text-slate-900">Recent Activity</h2>
+      <a href="/audit/" class="text-xs font-medium text-brand-600 hover:text-brand-700">View all</a>
+    </div>
+  </div>
+  <div>
+    {% if recent_audit %}
+    <ul class="divide-y divide-slate-100">
+      {% for entry in recent_audit %}
+      <li class="flex items-center gap-4 px-5 py-3">
+        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100">
+          <svg class="h-4 w-4 text-slate-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-sm text-slate-700">
+            <span class="font-medium capitalize">{{ entry.action }}</span>
+            {% if entry.target_type %}
+            <span class="text-slate-400">&middot;</span>
+            <span class="text-slate-500">{{ entry.target_type }}</span>
+            {% endif %}
+          </p>
+        </div>
+        <span class="shrink-0 text-xs text-slate-400">{{ entry.timestamp|truncatechars:19 }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="flex flex-col items-center justify-center py-10 text-center">
+      <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100">
+        <svg class="h-5 w-5 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+        </svg>
+      </div>
+      <p class="text-sm font-medium text-slate-600">No activity yet</p>
+      <p class="mt-1 text-xs text-slate-400">Actions will be logged here as you use the app</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,364 @@
+{% extends "base.html" %}
+{% load media_tags %}
+
+{% block title %}Create Content — kwip.tech{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-3xl">
+
+  {% if not content_type %}
+  <!-- Step 1: Type Selection -->
+  <div class="mb-6">
+    <h1 class="text-lg font-semibold text-slate-900">Create New Content</h1>
+    <p class="mt-1 text-sm text-slate-500">Choose the type of content you want to create.</p>
+  </div>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <!-- YouTube Video -->
+    <a href="/content/create/?type=youtube_video"
+       class="group rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:border-red-300 hover:shadow-md">
+      <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 transition-colors duration-200 group-hover:bg-red-100">
+        <svg class="h-6 w-6 text-red-600" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+      </div>
+      <h3 class="text-sm font-semibold text-slate-900 group-hover:text-red-700">YouTube Video</h3>
+      <p class="mt-1 text-xs text-slate-500">Upload and manage video content for YouTube.</p>
+    </a>
+
+    <!-- LinkedIn Post -->
+    <a href="/content/create/?type=linkedin_post"
+       class="group rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:border-blue-300 hover:shadow-md">
+      <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 transition-colors duration-200 group-hover:bg-blue-100">
+        <svg class="h-6 w-6 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+      </div>
+      <h3 class="text-sm font-semibold text-slate-900 group-hover:text-blue-700">LinkedIn Post</h3>
+      <p class="mt-1 text-xs text-slate-500">Compose posts for your LinkedIn audience.</p>
+    </a>
+
+    <!-- Generic Content -->
+    <a href="/content/create/?type=generic_content"
+       class="group rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:border-slate-400 hover:shadow-md">
+      <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 transition-colors duration-200 group-hover:bg-slate-200">
+        <svg class="h-6 w-6 text-slate-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+        </svg>
+      </div>
+      <h3 class="text-sm font-semibold text-slate-900 group-hover:text-slate-700">Generic Content</h3>
+      <p class="mt-1 text-xs text-slate-500">Create any other type of content.</p>
+    </a>
+  </div>
+
+  {% else %}
+  <!-- Step 2: Content Form -->
+  <div class="mb-6">
+    <a href="/content/create/"
+       class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-700 transition-colors duration-150 mb-3">
+      <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+      </svg>
+      Back to type selection
+    </a>
+    <div class="flex items-center gap-3">
+      {% if content_type == "youtube_video" %}
+      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-red-50">
+        <svg class="h-5 w-5 text-red-600" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+      </div>
+      <h1 class="text-lg font-semibold text-slate-900">New YouTube Video</h1>
+      {% elif content_type == "linkedin_post" %}
+      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50">
+        <svg class="h-5 w-5 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+      </div>
+      <h1 class="text-lg font-semibold text-slate-900">New LinkedIn Post</h1>
+      {% else %}
+      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100">
+        <svg class="h-5 w-5 text-slate-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+        </svg>
+      </div>
+      <h1 class="text-lg font-semibold text-slate-900">New Generic Content</h1>
+      {% endif %}
+    </div>
+  </div>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="hidden" name="content_type" value="{{ content_type }}">
+
+    {% if content_type == "youtube_video" %}
+    <!-- YouTube Video Form -->
+    <div class="space-y-6">
+      <!-- Basic Info -->
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-sm font-semibold text-slate-900">Basic Information</h2>
+        <div class="space-y-4">
+          <div>
+            <label for="id_title" class="block text-sm font-medium text-slate-700 mb-1">Title</label>
+            <input type="text" name="title" id="id_title" required
+                   class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                   placeholder="Enter video title">
+          </div>
+          <div>
+            <label for="id_description" class="block text-sm font-medium text-slate-700 mb-1">Description</label>
+            <textarea name="description" id="id_description" rows="6"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                      placeholder="Video description..."></textarea>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="id_category" class="block text-sm font-medium text-slate-700 mb-1">Category</label>
+              <select name="category" id="id_category"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                <option value="">Select category</option>
+                <option value="podcast">Podcast</option>
+                <option value="explanation">Explanation</option>
+                <option value="tutorial">Tutorial</option>
+                <option value="funny">Funny</option>
+                <option value="vlog">Vlog</option>
+                <option value="review">Review</option>
+                <option value="short">Short</option>
+                <option value="interview">Interview</option>
+                <option value="documentary">Documentary</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="id_privacy" class="block text-sm font-medium text-slate-700 mb-1">Privacy</label>
+              <select name="privacy" id="id_privacy"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                <option value="public">Public</option>
+                <option value="unlisted">Unlisted</option>
+                <option value="private">Private</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="id_tags" class="block text-sm font-medium text-slate-700 mb-1">Tags</label>
+            <input type="text" name="tags" id="id_tags"
+                   class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                   placeholder="tag1, tag2, tag3">
+            <p class="mt-1 text-xs text-slate-400">Separate tags with commas</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional Details -->
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-sm font-semibold text-slate-900">Additional Details</h2>
+        <div class="space-y-4">
+          <div>
+            <label for="id_reference_links" class="block text-sm font-medium text-slate-700 mb-1">Reference Links</label>
+            <textarea name="reference_links" id="id_reference_links" rows="3"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                      placeholder="One URL per line or JSON array"></textarea>
+          </div>
+          <div>
+            <label for="id_chapters" class="block text-sm font-medium text-slate-700 mb-1">Chapters</label>
+            <textarea name="chapters" id="id_chapters" rows="4"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                      placeholder="0:00 Introduction&#10;1:30 Main topic&#10;5:00 Conclusion"></textarea>
+          </div>
+          <div>
+            <label for="id_notes" class="block text-sm font-medium text-slate-700 mb-1">Notes</label>
+            <textarea name="notes" id="id_notes" rows="3"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                      placeholder="Internal notes (not published)"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Files -->
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-sm font-semibold text-slate-900">Files</h2>
+        <div class="space-y-4">
+          <div>
+            <label for="id_video_file" class="block text-sm font-medium text-slate-700 mb-1">Video File</label>
+            <input type="file" name="video_file" id="id_video_file" accept="video/*"
+                   class="block w-full text-sm text-slate-500 file:mr-4 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-brand-700 hover:file:bg-brand-100">
+          </div>
+          <div>
+            <label for="id_thumbnail" class="block text-sm font-medium text-slate-700 mb-1">Thumbnail</label>
+            <input type="file" name="thumbnail" id="id_thumbnail" accept="image/*"
+                   class="block w-full text-sm text-slate-500 file:mr-4 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-brand-700 hover:file:bg-brand-100">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% elif content_type == "linkedin_post" %}
+    <!-- LinkedIn Post Form -->
+    <div class="space-y-6">
+      <!-- Post Content -->
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-sm font-semibold text-slate-900">Post Content</h2>
+        <div class="space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="id_text" class="block text-sm font-medium text-slate-700">Text</label>
+              <span id="char-count" class="text-xs text-slate-400"><span id="char-current">0</span> / 3,000</span>
+            </div>
+            <textarea name="text" id="id_text" rows="8" required maxlength="3000"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                      placeholder="What do you want to share?"
+                      oninput="document.getElementById('char-current').textContent = this.value.length"></textarea>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="id_visibility" class="block text-sm font-medium text-slate-700 mb-1">Visibility</label>
+              <select name="visibility" id="id_visibility"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                <option value="public">Public</option>
+                <option value="connections_only">Connections Only</option>
+              </select>
+            </div>
+            <div>
+              <label for="id_post_type" class="block text-sm font-medium text-slate-700 mb-1">Post Type</label>
+              <select name="post_type" id="id_post_type"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                      onchange="document.getElementById('article-url-field').style.display = this.value === 'article' ? 'block' : 'none'">
+                <option value="text">Text</option>
+                <option value="image">Image</option>
+                <option value="video">Video</option>
+                <option value="article">Article</option>
+                <option value="document">Document</option>
+                <option value="poll">Poll</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="id_hashtags" class="block text-sm font-medium text-slate-700 mb-1">Hashtags</label>
+            <input type="text" name="hashtags" id="id_hashtags"
+                   class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                   placeholder="#marketing, #content, #socialmedia">
+            <p class="mt-1 text-xs text-slate-400">Separate hashtags with commas</p>
+          </div>
+          <div id="article-url-field" style="display: none;">
+            <label for="id_article_url" class="block text-sm font-medium text-slate-700 mb-1">Article URL</label>
+            <input type="url" name="article_url" id="id_article_url"
+                   class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                   placeholder="https://example.com/article">
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional -->
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-sm font-semibold text-slate-900">Additional</h2>
+        <div class="space-y-4">
+          <div>
+            <label for="id_notes" class="block text-sm font-medium text-slate-700 mb-1">Notes</label>
+            <textarea name="notes" id="id_notes" rows="3"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                      placeholder="Internal notes (not published)"></textarea>
+          </div>
+          <div>
+            <label for="id_images" class="block text-sm font-medium text-slate-700 mb-1">Images</label>
+            <input type="file" name="images" id="id_images" accept="image/*" multiple
+                   class="block w-full text-sm text-slate-500 file:mr-4 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-brand-700 hover:file:bg-brand-100">
+            <p class="mt-1 text-xs text-slate-400">You can select multiple images</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% else %}
+    <!-- Generic Content Form -->
+    <div class="space-y-6">
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-sm font-semibold text-slate-900">Content Details</h2>
+        <div class="space-y-4">
+          <div>
+            <label for="id_title" class="block text-sm font-medium text-slate-700 mb-1">Title</label>
+            <input type="text" name="title" id="id_title" required
+                   class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                   placeholder="Enter content title">
+          </div>
+          <div>
+            <label for="id_body" class="block text-sm font-medium text-slate-700 mb-1">Body</label>
+            <textarea name="body" id="id_body" rows="8"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                      placeholder="Write your content..."></textarea>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="id_tags" class="block text-sm font-medium text-slate-700 mb-1">Tags</label>
+              <input type="text" name="tags" id="id_tags"
+                     class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                     placeholder="tag1, tag2, tag3">
+              <p class="mt-1 text-xs text-slate-400">Separate tags with commas</p>
+            </div>
+            <div>
+              <label for="id_content_category" class="block text-sm font-medium text-slate-700 mb-1">Category</label>
+              <input type="text" name="content_category" id="id_content_category"
+                     class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                     placeholder="e.g., blog, notes, research">
+            </div>
+          </div>
+          <div>
+            <label for="id_notes" class="block text-sm font-medium text-slate-700 mb-1">Notes</label>
+            <textarea name="notes" id="id_notes" rows="3"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                      placeholder="Internal notes"></textarea>
+          </div>
+          <div>
+            <label for="id_attachments" class="block text-sm font-medium text-slate-700 mb-1">Attachments</label>
+            <input type="file" name="attachments" id="id_attachments" multiple
+                   class="block w-full text-sm text-slate-500 file:mr-4 file:rounded-lg file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-brand-700 hover:file:bg-brand-100">
+            <p class="mt-1 text-xs text-slate-400">You can select multiple files</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Scheduling & Campaign (common to all types) -->
+    <div class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="mb-4 text-sm font-semibold text-slate-900">Scheduling & Campaign</h2>
+      <div class="space-y-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="id_due_date" class="block text-sm font-medium text-slate-700 mb-1">Due Date</label>
+            <input type="date" name="due_date" id="id_due_date"
+                   class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+            <p class="mt-1 text-xs text-slate-400">Optional deadline</p>
+          </div>
+          <div>
+            <label for="id_campaign_id" class="block text-sm font-medium text-slate-700 mb-1">Campaign</label>
+            <select name="campaign_id" id="id_campaign_id"
+                    class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+              <option value="">No campaign</option>
+              {% for camp in available_campaigns %}
+              <option value="{{ camp.id }}">{{ camp.name }}</option>
+              {% endfor %}
+            </select>
+            <p class="mt-1 text-xs text-slate-400">Link to a campaign</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="mt-6 flex items-center justify-end gap-3">
+      <a href="/content/"
+         class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors duration-150 hover:bg-slate-50">
+        Cancel
+      </a>
+      <button type="submit"
+              class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2 text-sm font-medium text-white shadow-sm transition-colors duration-150 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2">
+        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+        Create Content
+      </button>
+    </div>
+  </form>
+  {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+django>=4.2
+requests
+google-auth
+google-auth-oauthlib
+google-api-python-client
+cryptography
+Pillow
+djangorestframework
+
+# Production
+gunicorn
+psycopg2-binary
+dj-database-url
+whitenoise
+
+# Payments (optional)
+stripe
+
+# Cloud storage (optional — install as needed)
+# google-cloud-storage
+# boto3
+
+# Testing
+pytest
+pytest-django
+factory-boy
+
+# Scoped framework
+pyscoped[django]>=0.1.0

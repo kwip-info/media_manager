@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load media_tags %}
+
+{% block title %}Connected Accounts — kwip.tech{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="mb-6 flex items-center justify-between">
+  <div class="flex items-center gap-3">
+    <h1 class="text-lg font-semibold text-slate-900">Connected Accounts</h1>
+    {% if connections %}
+    <span class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+      {{ connections|length }}
+    </span>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Connect Buttons -->
+{% if available_platforms %}
+<div class="mb-6">
+  <p class="mb-2 text-xs font-medium text-slate-500 uppercase tracking-wide">Connect a platform</p>
+  <div class="flex flex-wrap items-center gap-3">
+    {% for plat in available_platforms %}
+    <a href="{% url 'connect_platform' plat.key %}"
+       class="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2
+              {% if plat.key == 'youtube' %}bg-red-600 hover:bg-red-700 focus:ring-red-500{% elif plat.key == 'linkedin' %}bg-blue-600 hover:bg-blue-700 focus:ring-blue-500{% elif plat.key == 'twitter' %}bg-sky-500 hover:bg-sky-600 focus:ring-sky-400{% elif plat.key == 'instagram' %}bg-pink-600 hover:bg-pink-700 focus:ring-pink-500{% elif plat.key == 'tiktok' %}bg-slate-800 hover:bg-slate-900 focus:ring-slate-600{% elif plat.key == 'facebook' %}bg-blue-700 hover:bg-blue-800 focus:ring-blue-600{% else %}bg-slate-600 hover:bg-slate-700 focus:ring-slate-500{% endif %}">
+      {% include "integrations/_platform_icon.html" with platform=plat.key size="sm" %}
+      Connect {{ plat.name }}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- Connections List -->
+{% if connections %}
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {% for conn in connections %}
+  <div class="relative overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <!-- Platform Accent Bar -->
+    <div class="h-1 {% if conn.platform == 'youtube' %}bg-red-500{% elif conn.platform == 'linkedin' %}bg-blue-500{% elif conn.platform == 'twitter' %}bg-sky-400{% elif conn.platform == 'instagram' %}bg-pink-500{% elif conn.platform == 'tiktok' %}bg-slate-800{% elif conn.platform == 'facebook' %}bg-blue-700{% else %}bg-slate-400{% endif %}"></div>
+
+    <div class="p-5">
+      <!-- Platform Header -->
+      <div class="mb-3 flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg {% if conn.platform == 'youtube' %}bg-red-50{% elif conn.platform == 'linkedin' %}bg-blue-50{% elif conn.platform == 'twitter' %}bg-sky-50{% elif conn.platform == 'instagram' %}bg-pink-50{% elif conn.platform == 'tiktok' %}bg-slate-100{% elif conn.platform == 'facebook' %}bg-blue-50{% else %}bg-slate-100{% endif %}">
+          {% include "integrations/_platform_icon.html" with platform=conn.platform size="md" %}
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <h3 class="text-sm font-semibold text-slate-900 truncate">{{ conn.account_name }}</h3>
+          <p class="text-xs text-slate-500">{{ conn.get_platform_display }}</p>
+        </div>
+
+        <!-- Status Badge -->
+        {% if conn.is_active %}
+        <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-200">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+          Connected
+        </span>
+        {% else %}
+        <span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-500 ring-1 ring-inset ring-slate-200">
+          <span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
+          Disconnected
+        </span>
+        {% endif %}
+      </div>
+
+      <!-- Account ID -->
+      {% if conn.account_id %}
+      <p class="mb-3 text-xs text-slate-400 truncate">ID: {{ conn.account_id }}</p>
+      {% endif %}
+
+      <!-- Connected Date -->
+      <p class="mb-4 text-xs text-slate-400">Connected {{ conn.connected_at|date:"M j, Y" }}</p>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        {% if conn.is_active %}
+        <form method="post" action="{% url 'test_connection' conn.pk %}">
+          {% csrf_token %}
+          <button type="submit"
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm transition-colors duration-150 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2">
+            <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+            Test
+          </button>
+        </form>
+        <form method="post" action="{% url 'disconnect_integration' conn.pk %}">
+          {% csrf_token %}
+          <button type="submit"
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-medium text-red-600 shadow-sm transition-colors duration-150 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
+            <svg class="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.181 8.68a4.503 4.503 0 0 1 1.903 6.405m-9.768-2.782L3.56 14.06a4.5 4.5 0 0 0 6.364 6.365l.724-.724m2.122-4.243 1.757-1.757m-4.95-4.95 1.757-1.757m5.657 5.657-1.414-1.414m-7.778-7.778-1.414-1.414" />
+            </svg>
+            Disconnect
+          </button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+  {% include "components/_empty_state.html" with title="No connected accounts" message="Connect your social media accounts to start publishing content directly." icon="document" %}
+{% endif %}
+{% endblock %}

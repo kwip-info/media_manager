@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+{% load media_tags %}
+
+{% block title %}Edit Content — kwip.tech{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-3xl">
+
+  <!-- Header -->
+  <div class="mb-6">
+    <a href="/content/{{ object_id }}/"
+       class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-700 transition-colors duration-150 mb-3">
+      <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+      </svg>
+      Back to detail
+    </a>
+    <div class="flex items-center gap-3">
+      {% if content_type == "youtube_video" %}
+      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-red-50">
+        <svg class="h-5 w-5 text-red-600" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+      </div>
+      <h1 class="text-lg font-semibold text-slate-900">Edit YouTube Video</h1>
+      {% elif content_type == "linkedin_post" %}
+      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50">
+        <svg class="h-5 w-5 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+      </div>
+      <h1 class="text-lg font-semibold text-slate-900">Edit LinkedIn Post</h1>
+      {% else %}
+      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100">
+        <svg class="h-5 w-5 text-slate-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+        </svg>
+      </div>
+      <h1 class="text-lg font-semibold text-slate-900">Edit Content</h1>
+      {% endif %}
+    </div>
+  </div>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="hidden" name="content_type" value="{{ content_type }}">
+
+    {% if content_type == "youtube_video" %}
+    <!-- YouTube Video Form -->
+    <div class="space-y-6">
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-sm font-semibold text-slate-900">Basic Information</h2>
+        <div class="space-y-4">
+          <div>
+            <label for="id_title" class="block text-sm font-medium text-slate-700 mb-1">Title</label>
+            <input type="text" name="title" id="id_title" required
+                   class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                   value="{{ data.title|default:'' }}">
+          </div>
+          <div>
+            <label for="id_description" class="block text-sm font-medium text-slate-700 mb-1">Description</label>
+            <textarea name="description" id="id_description" rows="6"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">{{ data.description|default:'' }}</textarea>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="id_category" class="block text-sm font-medium text-slate-700 mb-1">Category</label>
+              <select name="category" id="id_category"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                <option value="">Select category</option>
+                <option value="podcast" {% if data.category == "podcast" %}selected{% endif %}>Podcast</option>
+                <option value="explanation" {% if data.category == "explanation" %}selected{% endif %}>Explanation</option>
+                <option value="tutorial" {% if data.category == "tutorial" %}selected{% endif %}>Tutorial</option>
+                <option value="funny" {% if data.category == "funny" %}selected{% endif %}>Funny</option>
+                <option value="vlog" {% if data.category == "vlog" %}selected{% endif %}>Vlog</option>
+                <option value="review" {% if data.category == "review" %}selected{% endif %}>Review</option>
+                <option value="short" {% if data.category == "short" %}selected{% endif %}>Short</option>
+                <option value="interview" {% if data.category == "interview" %}selected{% endif %}>Interview</option>
+                <option value="documentary" {% if data.category == "documentary" %}selected{% endif %}>Documentary</option>
+                <option value="other" {% if data.category == "other" %}selected{% endif %}>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="id_privacy" class="block text-sm font-medium text-slate-700 mb-1">Privacy</label>
+              <select name="privacy" id="id_privacy"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                <option value="public" {% if data.privacy == "public" %}selected{% endif %}>Public</option>
+                <option value="unlisted" {% if data.privacy == "unlisted" %}selected{% endif %}>Unlisted</option>
+                <option value="private" {% if data.privacy == "private" %}selected{% endif %}>Private</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="id_tags" class="block text-sm font-medium text-slate-700 mb-1">Tags</label>
+            <input type="text" name="tags" id="id_tags"
+                   class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                   value="{{ data.tags|default:'' }}">
+            <p class="mt-1 text-xs text-slate-400">Separate tags with commas</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-sm font-semibold text-slate-900">Additional Details</h2>
+        <div class="space-y-4">
+          <div>
+            <label for="id_reference_links" class="block text-sm font-medium text-slate-700 mb-1">Reference Links</label>
+            <textarea name="reference_links" id="id_reference_links" rows="3"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">{{ data.reference_links|default:'' }}</textarea>
+          </div>
+          <div>
+            <label for="id_chapters" class="block text-sm font-medium text-slate-700 mb-1">Chapters</label>
+            <textarea name="chapters" id="id_chapters" rows="4"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">{{ data.chapters|default:'' }}</textarea>
+          </div>
+          <div>
+            <label for="id_notes" class="block text-sm font-medium text-slate-700 mb-1">Notes</label>
+            <textarea name="notes" id="id_notes" rows="3"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">{{ data.notes|default:'' }}</textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% elif content_type == "linkedin_post" %}
+    <!-- LinkedIn Post Form -->
+    <div class="space-y-6">
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-sm font-semibold text-slate-900">Post Content</h2>
+        <div class="space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="id_text" class="block text-sm font-medium text-slate-700">Text</label>
+              <span class="text-xs text-slate-400"><span id="char-current">0</span> / 3,000</span>
+            </div>
+            <textarea name="text" id="id_text" rows="8" required maxlength="3000"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                      oninput="document.getElementById('char-current').textContent = this.value.length">{{ data.text|default:'' }}</textarea>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="id_visibility" class="block text-sm font-medium text-slate-700 mb-1">Visibility</label>
+              <select name="visibility" id="id_visibility"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                <option value="public" {% if data.visibility == "public" %}selected{% endif %}>Public</option>
+                <option value="connections_only" {% if data.visibility == "connections_only" %}selected{% endif %}>Connections Only</option>
+              </select>
+            </div>
+            <div>
+              <label for="id_post_type" class="block text-sm font-medium text-slate-700 mb-1">Post Type</label>
+              <select name="post_type" id="id_post_type"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                <option value="text" {% if data.post_type == "text" %}selected{% endif %}>Text</option>
+                <option value="image" {% if data.post_type == "image" %}selected{% endif %}>Image</option>
+                <option value="video" {% if data.post_type == "video" %}selected{% endif %}>Video</option>
+                <option value="article" {% if data.post_type == "article" %}selected{% endif %}>Article</option>
+                <option value="document" {% if data.post_type == "document" %}selected{% endif %}>Document</option>
+                <option value="poll" {% if data.post_type == "poll" %}selected{% endif %}>Poll</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="id_hashtags" class="block text-sm font-medium text-slate-700 mb-1">Hashtags</label>
+            <input type="text" name="hashtags" id="id_hashtags"
+                   class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                   value="{{ data.hashtags|default:'' }}">
+            <p class="mt-1 text-xs text-slate-400">Separate hashtags with commas</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-sm font-semibold text-slate-900">Additional</h2>
+        <div class="space-y-4">
+          <div>
+            <label for="id_notes" class="block text-sm font-medium text-slate-700 mb-1">Notes</label>
+            <textarea name="notes" id="id_notes" rows="3"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">{{ data.notes|default:'' }}</textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% else %}
+    <!-- Generic / Other Content Form -->
+    <div class="space-y-6">
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-sm font-semibold text-slate-900">Content Details</h2>
+        <div class="space-y-4">
+          <div>
+            <label for="id_title" class="block text-sm font-medium text-slate-700 mb-1">Title</label>
+            <input type="text" name="title" id="id_title" required
+                   class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                   value="{{ data.title|default:'' }}">
+          </div>
+          <div>
+            <label for="id_body" class="block text-sm font-medium text-slate-700 mb-1">Body</label>
+            <textarea name="body" id="id_body" rows="8"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">{{ data.body|default:'' }}</textarea>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="id_tags" class="block text-sm font-medium text-slate-700 mb-1">Tags</label>
+              <input type="text" name="tags" id="id_tags"
+                     class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                     value="{{ data.tags|default:'' }}">
+              <p class="mt-1 text-xs text-slate-400">Separate tags with commas</p>
+            </div>
+            <div>
+              <label for="id_content_category" class="block text-sm font-medium text-slate-700 mb-1">Category</label>
+              <input type="text" name="content_category" id="id_content_category"
+                     class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                     value="{{ data.content_category|default:'' }}">
+            </div>
+          </div>
+          <div>
+            <label for="id_notes" class="block text-sm font-medium text-slate-700 mb-1">Notes</label>
+            <textarea name="notes" id="id_notes" rows="3"
+                      class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">{{ data.notes|default:'' }}</textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Scheduling & Campaign (common to all types) -->
+    <div class="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h2 class="mb-4 text-sm font-semibold text-slate-900">Scheduling & Campaign</h2>
+      <div class="space-y-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="id_due_date" class="block text-sm font-medium text-slate-700 mb-1">Due Date</label>
+            <input type="date" name="due_date" id="id_due_date"
+                   class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
+                   value="{{ data.due_date|default:'' }}">
+            <p class="mt-1 text-xs text-slate-400">Optional deadline</p>
+          </div>
+          <div>
+            <label for="id_campaign_id" class="block text-sm font-medium text-slate-700 mb-1">Campaign</label>
+            <select name="campaign_id" id="id_campaign_id"
+                    class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500">
+              <option value="">No campaign</option>
+              {% for camp in available_campaigns %}
+              <option value="{{ camp.id }}" {% if data.campaign_id == camp.id %}selected{% endif %}>{{ camp.name }}</option>
+              {% endfor %}
+            </select>
+            <p class="mt-1 text-xs text-slate-400">Link to a campaign</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="mt-6 flex items-center justify-end gap-3">
+      <a href="/content/{{ object_id }}/"
+         class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors duration-150 hover:bg-slate-50">
+        Cancel
+      </a>
+      <button type="submit"
+              class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2 text-sm font-medium text-white shadow-sm transition-colors duration-150 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2">
+        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+        </svg>
+        Save Changes
+      </button>
+    </div>
+  </form>
+
+</div>
+{% endblock %}

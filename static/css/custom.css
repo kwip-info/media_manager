@@ -1,0 +1,235 @@
+/* ==========================================================================
+   kwip.tech — Custom Styles
+   Supplements Tailwind CSS with animations and specialized components.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Toast Animations
+   -------------------------------------------------------------------------- */
+
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toast-slide-out {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%) scale(0.95);
+  }
+}
+
+.toast {
+  animation: toast-slide-in 0.3s ease-out forwards;
+}
+
+.toast.toast-dismissing {
+  animation: toast-slide-out 0.25s ease-in forwards;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar Scrollbar Hiding
+   -------------------------------------------------------------------------- */
+
+.sidebar-scroll {
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* IE / Edge */
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  display: none;                  /* Chrome / Safari / Opera */
+}
+
+.sidebar-scroll nav {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sidebar-scroll nav::-webkit-scrollbar {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   JSON Display
+   -------------------------------------------------------------------------- */
+
+.json-display {
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace;
+  font-size: 0.8125rem;
+  line-height: 1.625;
+  tab-size: 2;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #334155;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+
+.json-display .json-key {
+  color: #6366f1;
+  font-weight: 500;
+}
+
+.json-display .json-string {
+  color: #059669;
+}
+
+.json-display .json-number {
+  color: #d97706;
+}
+
+.json-display .json-boolean {
+  color: #7c3aed;
+  font-weight: 500;
+}
+
+.json-display .json-null {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   File Upload Drop Zone
+   -------------------------------------------------------------------------- */
+
+.drop-zone {
+  position: relative;
+  border: 2px dashed #cbd5e1;
+  border-radius: 1rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background-color: #f8fafc;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.drop-zone:hover {
+  border-color: #a5b4fc;
+  background-color: #eef2ff;
+}
+
+.drop-zone.drop-zone-active {
+  border-color: #6366f1;
+  border-style: solid;
+  background-color: #eef2ff;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.drop-zone.drop-zone-active .drop-zone-icon {
+  color: #6366f1;
+  transform: scale(1.1);
+}
+
+.drop-zone-icon {
+  transition: all 0.2s ease;
+}
+
+.drop-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Modal Transitions
+   -------------------------------------------------------------------------- */
+
+.modal-overlay {
+  transition: opacity 0.2s ease;
+}
+
+.modal-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Tab System
+   -------------------------------------------------------------------------- */
+
+.tab-button {
+  position: relative;
+  padding-bottom: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #64748b;
+  transition: color 0.15s ease;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.tab-button:hover {
+  color: #334155;
+}
+
+.tab-button.tab-active {
+  color: #4f46e5;
+}
+
+.tab-button.tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #4f46e5;
+  border-radius: 1px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.tab-panel-active {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Confirmation Dialog Overlay
+   -------------------------------------------------------------------------- */
+
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+/* --------------------------------------------------------------------------
+   Utility: Line Clamp (fallback for older browsers)
+   -------------------------------------------------------------------------- */
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
